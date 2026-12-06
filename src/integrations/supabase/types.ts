@@ -23,6 +23,7 @@ export type Database = {
           thread_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -49,6 +50,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -74,6 +76,7 @@ export type Database = {
           kind: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author_name?: string
           content: string
@@ -102,6 +105,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           evening_done?: number[]
           last_streak_date?: string | null
@@ -133,6 +137,7 @@ export type Database = {
           used: boolean | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number | null
           created_at?: string | null
@@ -165,6 +170,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           denomination?: Database["public"]["Enums"]["denomination"]
@@ -195,13 +201,14 @@ export type Database = {
           longitude: number
           p256dh: string
           reminder_minutes: number
-          sent: Json
+          sent: NonNullable<Json>
           times: Json | null
           times_date: string | null
           timezone: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           auth: string
           created_at?: string
@@ -211,7 +218,7 @@ export type Database = {
           longitude: number
           p256dh: string
           reminder_minutes?: number
-          sent?: Json
+          sent?: NonNullable<Json>
           times?: Json | null
           times_date?: string | null
           timezone?: string
@@ -227,7 +234,7 @@ export type Database = {
           longitude?: number
           p256dh?: string
           reminder_minutes?: number
-          sent?: Json
+          sent?: NonNullable<Json>
           times?: Json | null
           times_date?: string | null
           timezone?: string
@@ -244,6 +251,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           last_read_date?: string | null
           next_surah?: number
@@ -270,6 +278,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           auto_share?: boolean
           city?: string | null
@@ -300,6 +309,7 @@ export type Database = {
           title: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           ayah?: number | null
           created_at?: string
