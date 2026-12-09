@@ -24,7 +24,7 @@ interface UsePrayerTimesReturn {
   currentDate: string;
 }
 
-export const usePrayerTimes = (): UsePrayerTimesReturn => {
+export const usePrayerTimes = (enabled = true): UsePrayerTimesReturn => {
   const [prayerTimes, setPrayerTimes] = useState<PrayerTimesData | null>(null);
   const [location, setLocation] = useState<LocationData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -38,6 +38,16 @@ export const usePrayerTimes = (): UsePrayerTimesReturn => {
   });
 
   useEffect(() => {
+    if (!enabled) {
+      setLoading(false);
+      setError(null);
+      return;
+    }
+
+    let active = true;
+    setLoading(true);
+    setError(null);
+
     const fetchPrayerTimes = async (latitude: number, longitude: number) => {
       try {
         const date = new Date();
@@ -51,6 +61,7 @@ export const usePrayerTimes = (): UsePrayerTimesReturn => {
         
         const data = await response.json();
         const timings = data.data.timings;
+        if (!active) return;
         
         setPrayerTimes({
           Fajr: formatTime(timings.Fajr),
@@ -61,8 +72,10 @@ export const usePrayerTimes = (): UsePrayerTimesReturn => {
           Isha: formatTime(timings.Isha),
         });
       } catch (err) {
-        setError("Failed to fetch prayer times");
-        console.error(err);
+        if (active) {
+          setError("Failed to fetch prayer times");
+          console.error(err);
+        }
       }
     };
 
@@ -75,6 +88,7 @@ export const usePrayerTimes = (): UsePrayerTimesReturn => {
         if (!response.ok) throw new Error("Failed to fetch location");
         
         const data = await response.json();
+        if (!active) return;
         setLocation({
           city: data.city || data.locality || "Unknown",
           country: data.countryName || "Unknown",
@@ -82,6 +96,7 @@ export const usePrayerTimes = (): UsePrayerTimesReturn => {
           longitude,
         });
       } catch (err) {
+        if (!active) return;
         setLocation({
           city: "Unknown",
           country: "Unknown",
@@ -105,9 +120,10 @@ export const usePrayerTimes = (): UsePrayerTimesReturn => {
             fetchPrayerTimes(latitude, longitude),
             fetchLocationName(latitude, longitude),
           ]);
-          setLoading(false);
+          if (active) setLoading(false);
         },
         (err) => {
+          if (!active) return;
           console.error("Geolocation error:", err);
           // Fallback to a default location (Mecca)
           const defaultLat = 21.4225;
@@ -115,14 +131,15 @@ export const usePrayerTimes = (): UsePrayerTimesReturn => {
           Promise.all([
             fetchPrayerTimes(defaultLat, defaultLng),
             fetchLocationName(defaultLat, defaultLng),
-          ]).then(() => setLoading(false));
+          ]).then(() => { if (active) setLoading(false); });
         },
-        { timeout: 10000, enableHighAccuracy: true }
+        { timeout: 5000, enableHighAccuracy: false, maximumAge: 15 * 60 * 1000 }
       );
     };
 
     getLocation();
-  }, []);
+    return () => { active = false; };
+  }, [enabled]);
 
   return { prayerTimes, location, loading, error, currentDate };
 };

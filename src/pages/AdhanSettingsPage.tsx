@@ -66,6 +66,7 @@ const AdhanSettingsPage = () => {
 
   const saveSettings = () => {
     localStorage.setItem("adhanSettings", JSON.stringify(settings));
+    window.dispatchEvent(new Event("adhan-settings-changed"));
     toast({
       title: "Settings Saved",
       description: "Your Adhan notification preferences have been updated.",
@@ -76,6 +77,7 @@ const AdhanSettingsPage = () => {
     if ("Notification" in window) {
       const permission = await Notification.requestPermission();
       setNotificationsEnabled(permission === "granted");
+      window.dispatchEvent(new Event("adhan-settings-changed"));
       if (permission === "granted") {
         toast({
           title: "Notifications Enabled",

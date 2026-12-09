@@ -1,6 +1,7 @@
 import { Sun, Sunrise, Moon, Clock, CloudSun, MapPin, Loader2 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { usePrayerTimes } from "@/hooks/usePrayerTimes";
+import { usePrayerNotifications } from "@/hooks/usePrayerNotifications";
 import { useMemo, useState } from "react";
 import { Bell } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -16,6 +17,7 @@ const prayerConfig = [
 
 const PrayerTimes = () => {
   const { prayerTimes, location, loading, error, currentDate } = usePrayerTimes();
+  usePrayerNotifications(prayerTimes);
 
   const [perm, setPerm] = useState(typeof Notification !== "undefined" ? Notification.permission : "denied");
   const enableAlerts = async () => {
@@ -24,6 +26,7 @@ const PrayerTimes = () => {
     const r = await Notification.requestPermission();
     setPerm(r);
     if (r === "granted") {
+      window.dispatchEvent(new Event("adhan-settings-changed"));
       const reg = await navigator.serviceWorker?.ready;
       reg?.showNotification("Muslim al Muslim", { body: "Adhan alerts are on ✓", icon: "/favicon.ico" });
     } else alert("Notifications are blocked. Allow them in your browser's site settings.");

@@ -63,8 +63,8 @@
     --glass-border-opacity: 0.6;
     --glass-highlight: 0 0% 100%;
     --glass-tint: 158 64% 25%;
-    --glass-blur: 16px;
-    --glass-saturate: 180%;
+    --glass-blur: 10px;
+    --glass-saturate: 150%;
     --glass-shadow: 0 8px 32px -8px hsl(160 30% 15% / 0.18), 0 2px 8px -4px hsl(160 30% 15% / 0.12);
 
     --sidebar-background: 0 0% 98%;
@@ -113,8 +113,8 @@
     --glass-border-opacity: 0.14;
     --glass-highlight: 0 0% 100%;
     --glass-tint: 158 50% 45%;
-    --glass-blur: 16px;
-    --glass-saturate: 160%;
+    --glass-blur: 10px;
+    --glass-saturate: 145%;
     --glass-shadow: 0 8px 32px -8px hsl(0 0% 0% / 0.5), 0 2px 8px -4px hsl(0 0% 0% / 0.4);
 
     --sidebar-background: 240 5.9% 10%;
@@ -174,61 +174,16 @@
     position: fixed;
     inset: 0;
     z-index: -1;
-    overflow: hidden;
     background:
-      radial-gradient(120% 120% at 50% -10%, hsl(var(--primary) / 0.22) 0%, transparent 60%),
+      linear-gradient(125deg, hsl(var(--primary) / 0.1) 0%, transparent 42%),
+      linear-gradient(245deg, hsl(var(--accent) / 0.08) 0%, transparent 42%),
       linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--muted)) 100%);
     pointer-events: none;
   }
   .liquid-ambient__pattern {
     position: absolute;
     inset: 0;
-    opacity: 0.5;
-  }
-  .liquid-blob {
-    position: absolute;
-    width: 60vmax;
-    height: 60vmax;
-    border-radius: 50%;
-    filter: blur(60px);
-    opacity: 0.55;
-    will-change: transform;
-    mix-blend-mode: screen;
-  }
-  .liquid-blob--1 {
-    top: -10%; left: -10%;
-    background: radial-gradient(circle, hsl(158 70% 42%) 0%, transparent 70%);
-    animation: blob-float-1 26s ease-in-out infinite;
-  }
-  .liquid-blob--2 {
-    top: 20%; right: -15%;
-    background: radial-gradient(circle, hsl(42 80% 55%) 0%, transparent 70%);
-    opacity: 0.4;
-    animation: blob-float-2 32s ease-in-out infinite;
-  }
-  .liquid-blob--3 {
-    bottom: -15%; left: 10%;
-    background: radial-gradient(circle, hsl(190 70% 45%) 0%, transparent 70%);
-    animation: blob-float-3 30s ease-in-out infinite;
-  }
-  .liquid-blob--4 {
-    bottom: 5%; right: 5%;
-    background: radial-gradient(circle, hsl(220 60% 45%) 0%, transparent 70%);
     opacity: 0.35;
-    animation: blob-float-1 36s ease-in-out infinite reverse;
-  }
-
-  @keyframes blob-float-1 {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-    50% { transform: translate3d(8vmax, 6vmax, 0) scale(1.15); }
-  }
-  @keyframes blob-float-2 {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-    50% { transform: translate3d(-10vmax, 8vmax, 0) scale(1.1); }
-  }
-  @keyframes blob-float-3 {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-    50% { transform: translate3d(6vmax, -8vmax, 0) scale(1.2); }
   }
 
   /* ===== Liquid Glass (Apple iOS) ===== */
@@ -236,8 +191,8 @@
     position: relative;
     background:
       linear-gradient(135deg, hsl(var(--glass-bg) / calc(var(--glass-bg-opacity) + 0.06)) 0%, hsl(var(--glass-bg) / var(--glass-bg-opacity)) 100%);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) brightness(1.06);
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) brightness(1.06);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
     border: 1px solid hsl(var(--glass-border) / var(--glass-border-opacity));
     border-radius: 1.75rem;
     box-shadow:
@@ -247,12 +202,9 @@
       inset 0 0 24px -8px hsl(var(--glass-highlight) / 0.25);
     overflow: hidden;
     transition:
-      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    /* Isolate paint + promote to its own GPU layer so blur is composited,
-       not repainted on every scroll/hover — prevents jank. */
+      transform 0.22s ease,
+      box-shadow 0.22s ease;
     contain: paint;
-    transform: translateZ(0);
   }
 
   /* Specular sheen across the top edge — the signature liquid glass glint */
@@ -282,7 +234,6 @@
       radial-gradient(120% 80% at 110% 110%, hsl(var(--glass-tint) / 0.18) 0%, transparent 50%),
       radial-gradient(100% 60% at -10% -10%, hsl(var(--glass-highlight) / 0.22) 0%, transparent 45%);
     pointer-events: none;
-    mix-blend-mode: screen;
     z-index: 0;
   }
 
@@ -309,12 +260,12 @@
 
   .glass-strong {
     --glass-bg-opacity: 0.42;
-    --glass-blur: 24px;
+    --glass-blur: 12px;
   }
 
   .glass-subtle {
     --glass-bg-opacity: 0.16;
-    --glass-blur: 14px;
+    --glass-blur: 8px;
   }
 
   /* Heaviest realism: actual optical distortion of the backdrop via SVG.
@@ -328,8 +279,8 @@
   /* Frosted navigation bar */
   .glass-nav {
     background: linear-gradient(180deg, hsl(var(--glass-bg) / 0.5) 0%, hsl(var(--glass-bg) / 0.34) 100%);
-    -webkit-backdrop-filter: blur(22px) saturate(180%) brightness(1.05);
-    backdrop-filter: blur(22px) saturate(180%) brightness(1.05);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    backdrop-filter: blur(12px) saturate(150%);
     border-bottom: 1px solid hsl(var(--glass-border) / var(--glass-border-opacity));
     box-shadow:
       inset 0 1px 0 0 hsl(var(--glass-highlight) / 0.4),
@@ -354,15 +305,13 @@
   /* Low-end / small screens: cut blur radius (cost scales with radius) to
      keep scrolling smooth on mobile GPUs. */
   @media (max-width: 640px) {
-    .glass { --glass-blur: 14px; }
-    .glass-strong { --glass-blur: 18px; }
-    .glass-subtle { --glass-blur: 10px; }
-    .liquid-blob { filter: blur(48px); }
+    .glass { --glass-blur: 8px; }
+    .glass-strong { --glass-blur: 10px; }
+    .glass-subtle { --glass-blur: 6px; }
     .glass-nav {
-      -webkit-backdrop-filter: blur(16px) saturate(170%);
-      backdrop-filter: blur(16px) saturate(170%);
+      -webkit-backdrop-filter: blur(8px) saturate(145%);
+      backdrop-filter: blur(8px) saturate(145%);
     }
-    /* Refraction filter is expensive on mobile GPUs — drop it. */
     .glass-refract::after { filter: none; }
   }
 
@@ -378,7 +327,9 @@
       will-change: auto;
       transition: none;
     }
-    .liquid-blob { animation: none; }
+    .animate-float,
+    .animate-pulse-slow,
+    .animate-glow { animation: none; }
     .glass-interactive:hover { transform: translateZ(0); }
   }
 
@@ -432,7 +383,12 @@
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-/* Budget devices (set by LiquidGlassLayer): keep the glass look, cut GPU cost */
-.lite-glass .liquid-blob { animation: none; filter: blur(40px); }
-.lite-glass .glass, .lite-glass .glass-strong, .lite-glass .glass-subtle { --glass-blur: 10px; will-change: auto; }
+/* Budget devices (set by LiquidGlassLayer): preserve the sheen with cheaper blur. */
+.lite-glass .glass { --glass-blur: 6px; }
+.lite-glass .glass-strong { --glass-blur: 8px; }
+.lite-glass .glass-subtle { --glass-blur: 5px; }
+.lite-glass .glass-nav { -webkit-backdrop-filter: blur(7px) saturate(135%); backdrop-filter: blur(7px) saturate(135%); }
+.lite-glass .animate-float,
+.lite-glass .animate-pulse-slow,
+.lite-glass .animate-glow { animation: none; }
 .lite-glass .glass-refract::after { filter: none; }

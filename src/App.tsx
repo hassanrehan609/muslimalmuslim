@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useServiceWorker } from "./hooks/useServiceWorker";
 import { usePrayerNotifications } from "./hooks/usePrayerNotifications";
 import { LanguageProvider } from "./contexts/LanguageContext";
@@ -29,9 +29,15 @@ import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
+const PrayerNotificationScheduler = () => {
+  usePrayerNotifications();
+  return null;
+};
+
 // Protected Route component
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const { user, loading } = useAuth();
+  const { pathname } = useLocation();
 
   if (loading) {
     return (
@@ -45,12 +51,16 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
     return <Navigate to="/auth" replace />;
   }
 
-  return <>{children}</>;
+  return (
+    <>
+      {pathname !== "/" && <PrayerNotificationScheduler />}
+      {children}
+    </>
+  );
 };
 
 const AppContent = () => {
   const { isOnline } = useServiceWorker();
-  usePrayerNotifications();
 
   return (
     <>
